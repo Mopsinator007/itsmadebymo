@@ -59,7 +59,7 @@ section{position:relative;padding:clamp(72px,10vw,140px) 0;border-top:1px solid 
 
 /* corner brackets (viewfinder frame) */
 .br{position:relative}
-.br::after,dialog::after,.focus{
+.br::after,dialog::after{
   background:
     linear-gradient(var(--c,var(--accent)),var(--c,var(--accent))) 0 0/var(--bs,16px) 1px no-repeat,
     linear-gradient(var(--c,var(--accent)),var(--c,var(--accent))) 0 0/1px var(--bs,16px) no-repeat,
@@ -83,7 +83,6 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .nl button{border:1px solid var(--accent);padding:9px 18px;transition:background .25s,color .25s}
 .nl button:hover{background:var(--fill);color:var(--on-accent)}
 @media(max-width:640px){.nl a{display:none}}
-.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(var(--p,0))}
 
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;padding:clamp(48px,8vw,112px) 0 clamp(64px,9vw,120px)}
@@ -105,29 +104,13 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .ph{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(165deg,#1b1b1f,#0a0a0b)}
 .ph::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,transparent 52%,rgba(0,0,0,.6))}
 .ph span{position:relative;z-index:1;font-weight:600;font-stretch:125%;font-size:clamp(76px,12vw,140px);letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.5px var(--accent)}
-.thirds{position:absolute;inset:0;z-index:2;pointer-events:none;
-  background:
-    linear-gradient(rgba(255,255,255,.1),rgba(255,255,255,.1)) 33.33% 0/1px 100% no-repeat,
-    linear-gradient(rgba(255,255,255,.1),rgba(255,255,255,.1)) 66.66% 0/1px 100% no-repeat,
-    linear-gradient(rgba(255,255,255,.1),rgba(255,255,255,.1)) 0 33.33%/100% 1px no-repeat,
-    linear-gradient(rgba(255,255,255,.1),rgba(255,255,255,.1)) 0 66.66%/100% 1px no-repeat}
 .hud{position:absolute;z-index:5;display:flex;align-items:center;gap:8px;font:500 12px var(--mono);letter-spacing:.08em}
-.hud.tl{top:28px;left:28px}.hud.tr{top:28px;right:28px}.hud.bl{bottom:28px;left:28px}.hud.brt{bottom:28px;right:28px}
+.hud.tl{top:28px;left:28px}.hud.brt{bottom:28px;right:28px}
 .hud b{font-weight:500;font-variant-numeric:tabular-nums}
 .rec{width:8px;height:8px;border-radius:50%;background:var(--accent)}
-.focus{position:absolute;z-index:4;left:50%;top:50%;width:80px;height:80px;margin:-40px 0 0 -40px;--c:rgba(255,255,255,.55);--bs:14px}
 .chip{position:absolute;left:-16px;bottom:56px;z-index:6;display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--panel);border:1px solid var(--line2);color:var(--ink);font:500 14px var(--disp);cursor:pointer;transition:border-color .15s var(--ease)}
 .chip:hover{border-color:var(--accent)}
 .chip i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
-
-/* ---------- empty states: "no signal" monitors ---------- */
-.construction{position:relative;display:grid;place-items:center;min-height:240px;margin-top:48px;text-align:center;border:1px solid var(--line2);background:var(--panel);--c:rgba(255,255,255,.3)}
-.construction.br::after{inset:12px}
-.construction-content{padding:64px 24px}
-.construction-content h3{margin:0 0 8px;font-size:clamp(24px,3vw,32px)}
-.construction-content p{margin:0;color:var(--muted);font-size:16px}
-.status{display:inline-flex;align-items:center;gap:8px;margin-bottom:20px;font:500 12px var(--mono);letter-spacing:.04em;color:var(--muted)}
-.status::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--muted)}
 
 /* ---------- about ---------- */
 .story{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,7vw,110px);align-items:start}
@@ -192,7 +175,7 @@ select option{background:var(--panel);color:var(--ink)}
 <div class="bg bg-grid" aria-hidden="true"></div>
 
 <nav><div class="wrap"><a class="logo" href="#top"><i class="dm"></i>itsmadebymo</a>
-  <div class="nl"><a href="#work">Work</a><a href="#about">About</a><button data-open>Work with me</button></div></div><div class="prog" id="prog"></div></nav>
+  <div class="nl"><a href="#about">About</a><button data-open>Work with me</button></div></div></nav>
 
 <header class="hero" id="top">
   <div class="wrap">
@@ -209,33 +192,13 @@ select option{background:var(--panel);color:var(--ink)}
     <div class="vf">
       <div class="vf-frame br">
         <div class="ph" id="ph" role="img" aria-label="MO"><span>MO</span></div>
-        <div class="thirds" aria-hidden="true"></div>
-        <div class="focus" aria-hidden="true"></div>
         <div class="hud tl" aria-hidden="true"><i class="rec"></i>REC</div>
-        <div class="hud tr" aria-hidden="true">24P</div>
-        <div class="hud bl" aria-hidden="true">CAM A</div>
         <div class="hud brt" aria-hidden="true">TC <b data-tc>00:00:00:00</b></div>
       </div>
       <button class="chip" data-open><i></i>Open for bookings</button>
     </div>
   </div>
 </header>
-
-<section id="work">
-  <div class="wrap">
-    <p class="eyebrow">Portfolio</p>
-    <h2>Work</h2>
-    <p class="lede">Projects shot and edited by me</p>
-
-    <div class="construction br">
-      <div class="construction-content">
-        <span class="status">No signal</span>
-        <h3>Projects coming soon</h3>
-        <p>Finished cinematic work will be listed here</p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section id="about"><div class="wrap story">
   <div><p class="eyebrow">About</p><h2>Mo, videographer and UGC creator</h2></div>
@@ -263,10 +226,10 @@ select option{background:var(--panel);color:var(--ink)}
       <a class="logo" href="#top"><i class="dm"></i>itsmadebymo</a>
       <p>Content Creator<br>UGC Creator<br>Videographer</p>
     </div>
-    <div><h4>Site</h4><a href="#work">Work</a><a href="#about">About</a></div>
+    <div><h4>Site</h4><a href="#about">About</a></div>
     <div><h4>Elsewhere</h4><a href="https://www.tiktok.com/@itsmadebymo" target="_blank" rel="noopener">TikTok · @itsmadebymo</a><a href="https://www.instagram.com/itsmadebymo" target="_blank" rel="noopener">Instagram · @itsmadebymo</a><a href="mailto:contact@itsmadebymo.com">contact@itsmadebymo.com</a></div>
   </div>
-  <div class="wrap foot-bar"><span>© <span id="yr">2026</span> itsmadebymo</span><span>TC <b data-tc>00:00:00:00</b></span><a href="#top">Back to top ↑</a></div>
+  <div class="wrap foot-bar"><span>© <span id="yr">2026</span> itsmadebymo</span><a href="#top">Back to top ↑</a></div>
 </footer>
 
 <dialog id="dlg">
@@ -335,10 +298,7 @@ select option{background:var(--panel);color:var(--ink)}
     if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(tick,1000/fps);
   })();
 
-  /* scroll progress + year */
-  var pr=d.getElementById('prog');
-  function sp(){var h=root.scrollHeight-innerHeight;pr.style.setProperty('--p',h>0?Math.min(1,scrollY/h):0)}
-  addEventListener('scroll',sp,{passive:true});sp();
+  /* year */
   d.getElementById('yr').textContent=new Date().getFullYear();
 })();
 </script>
