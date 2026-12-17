@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>itsmadebymo · Videographer &amp; UGC Creator</title>
+<meta name="description" content="Videographer and UGC creator. Cinematic brand films, UGC videos and short-form edits for brands, planned, shot and edited by one creator.">
+<link rel="canonical" href="https://itsmadebymo.com/">
+<meta name="theme-color" content="#0c0c0e">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="itsmadebymo · Videographer &amp; UGC Creator">
+<meta property="og:description" content="Cinematic brand films, UGC videos and short-form edits for brands.">
+<meta property="og:url" content="https://itsmadebymo.com/">
+<meta property="og:image" content="https://itsmadebymo.com/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mo","alternateName":"itsmadebymo","jobTitle":"Videographer and UGC creator","url":"https://itsmadebymo.com/","email":"contact@itsmadebymo.com","sameAs":["https://www.instagram.com/itsmadebymo","https://www.tiktok.com/@itsmadebymo"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
@@ -28,6 +40,9 @@ h1,h2{font-weight:600;margin:0;letter-spacing:-.02em;line-height:1.05}
 h2{font-size:clamp(30px,4vw,48px);margin-bottom:20px}
 p{margin:0 0 20px;color:var(--muted);max-width:56ch}
 
+.skip{position:absolute;left:-9999px;top:8px;z-index:50;background:var(--accent);color:var(--on-accent);padding:8px 16px;font-weight:600}
+.skip:focus{left:8px}
+.hero .status{margin:24px 0 0;font-size:14px}
 .btn{display:inline-block;padding:14px 28px;border:0;background:var(--accent);color:var(--on-accent);font:600 16px var(--disp);text-decoration:none;cursor:pointer;transition:background-color .15s var(--ease),color .15s var(--ease)}
 .btn:hover,.btn:focus-visible{background:var(--ink)}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
@@ -140,6 +155,7 @@ select option{background:var(--panel);color:var(--ink)}
 </style>
 </head>
 <body>
+<a class="skip" href="#work">Skip to content</a>
 <nav><div class="wrap"><a class="logo" href="#top">itsmadebymo</a>
   <div class="nl"><a href="#work" id="nav-work" hidden>Work</a><a href="#about">About</a><button data-open>Work with me</button></div></div></nav>
 
@@ -153,6 +169,7 @@ select option{background:var(--panel);color:var(--ink)}
         <a href="https://www.instagram.com/itsmadebymo" target="_blank" rel="noopener" aria-label="Instagram @itsmadebymo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg></a>
           <a href="https://www.tiktok.com/@itsmadebymo" target="_blank" rel="noopener" aria-label="TikTok @itsmadebymo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.6V9.2a7.4 7.4 0 0 0 4.3 1.4V7.5a4.3 4.3 0 0 1-3.2-1.7z"/></svg></a>
         </div></div>
+    <p class="status">Open for bookings</p>
     </div>
     <figure class="clip">
       <video src="videos/gym-logbook.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Clip from the short film Written down"></video>
@@ -218,6 +235,7 @@ select option{background:var(--panel);color:var(--ink)}
     <label>Your email *<input name="email" type="email" required autocomplete="email"></label>
     <label>Your brand *<input name="brand" required></label>
     <label>What you need *<select name="looking_for" required><option>UGC</option><option>Videography</option><option>Athlete / Ambassador partnership</option><option>Both / not sure yet</option></select></label>
+    <label>When do you need it<select name="timeline"><option>As soon as possible</option><option>Within a month</option><option>Flexible</option></select></label>
     <label>Tell me more *<textarea name="message" rows="3" required></textarea></label>
     <div class="row"><button class="btn" type="submit">Send enquiry</button><button class="btn ghost" type="button" id="cc">Cancel</button></div>
   </form>
@@ -241,7 +259,7 @@ select option{background:var(--panel);color:var(--ink)}
     var v=new FormData(f),btn=f.querySelector('[type=submit]'),old=btn.textContent,o={};
     v.forEach(function(val,k){o[k]=val});
     d.getElementById('subj').value=o.subject='Enquiry from '+o.brand+' ('+o.looking_for+')';
-    msg='Hi Mo,\n\nName: '+o.name+'\nEmail: '+o.email+'\nBrand: '+o.brand+'\nI’m looking for: '+o.looking_for+'\n\n'+o.message;
+    msg='Hi Mo,\n\nName: '+o.name+'\nEmail: '+o.email+'\nBrand: '+o.brand+'\nI’m looking for: '+o.looking_for+'\nTimeline: '+o.timeline+'\n\n'+o.message;
     fb.classList.remove('on');btn.disabled=true;btn.textContent='Sending…';
     fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(o)})
       .then(function(r){return r.json()})

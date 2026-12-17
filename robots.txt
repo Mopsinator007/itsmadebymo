@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://itsmadebymo.com/sitemap.xml
