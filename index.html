@@ -101,11 +101,14 @@ select option{background:var(--panel);color:var(--ink)}
 .vertical button{position:relative;aspect-ratio:9/16;background:#000 center/cover no-repeat;border:1px solid var(--line2);color:#fff;text-align:left;padding:16px;display:flex;align-items:flex-end;font:600 15px var(--disp);cursor:pointer;transition:border-color .15s var(--ease)}
 .vertical button:hover,.vertical button:focus-visible{border-color:var(--accent)}
 .vertical button span{position:relative;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.vertical button.np{background:var(--panel);flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:16px}
+.vertical button.np::before{content:"";border-left:16px solid var(--accent);border-top:10px solid transparent;border-bottom:10px solid transparent}
 #player{width:min(1100px,100% - 24px);padding:0;background:#000;border:1px solid var(--line2)}
 #player.v{width:min(420px,100% - 24px)}
 #player .x{z-index:2;color:#fff;text-shadow:0 1px 6px #000}
 #player iframe,#player video{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
 #player.v iframe,#player.v video{aspect-ratio:9/16;max-height:calc(100vh - 24px)}
+#player.v iframe[src*=instagram]{aspect-ratio:9/17}
 @media(max-width:640px){.credits button{grid-template-columns:1fr auto}.credits .scope{grid-column:1/-1}}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .hero .wrap>*{animation:rise .5s var(--ease) both}
@@ -216,11 +219,12 @@ select option{background:var(--panel);color:var(--ink)}
   /* ---- portfolio ----
      Add your work here. One entry per project:
        kind: 'film' (16:9, shown cropped 2.39:1) or 'ugc' (vertical 9:16)
-       yt: YouTube video id   OR   mp4: direct video url
+       yt: YouTube video id   OR   ig: Instagram reel id   OR   mp4: direct video url
        poster: image url (optional for YouTube, it uses the YouTube thumbnail)
        reel: true on one film to make it the big showreel under the headline
      Empty list = the Work section stays hidden. */
   var WORK=[
+    {kind:'ugc',title:'Reel',ig:'DdDCrLjIv6c'},
     // {kind:'film',title:'Project name',client:'Client',role:'Shot, edited, graded',year:2026,yt:'VIDEO_ID',reel:true},
     // {kind:'ugc',title:'Product name',mp4:'videos/product.mp4',poster:'videos/product.jpg'}
   ];
@@ -230,7 +234,7 @@ select option{background:var(--panel);color:var(--ink)}
     function poster(w){return w.poster||(w.yt?'https://i.ytimg.com/vi/'+w.yt+'/maxresdefault.jpg':'')}
     function open(w){
       pl.className=w.kind==='ugc'?'v':'';
-      box.innerHTML=w.yt?'<iframe src="https://www.youtube-nocookie.com/embed/'+w.yt+'?autoplay=1&rel=0" allow="autoplay;fullscreen" allowfullscreen title=""></iframe>':'<video controls autoplay playsinline src="'+w.mp4+'"></video>';
+      box.innerHTML=w.ig?'<iframe src="https://www.instagram.com/reel/'+w.ig+'/embed/" allow="autoplay;fullscreen" allowfullscreen title=""></iframe><a href="https://www.instagram.com/reel/'+w.ig+'/" target="_blank" rel="noopener" style="display:block;padding:12px 16px;font-size:14px;color:var(--muted);background:var(--panel)">Open on Instagram</a>':w.yt?'<iframe src="https://www.youtube-nocookie.com/embed/'+w.yt+'?autoplay=1&rel=0" allow="autoplay;fullscreen" allowfullscreen title=""></iframe>':'<video controls autoplay playsinline src="'+w.mp4+'"></video>';
       pl.showModal();
     }
     pl.addEventListener('close',function(){box.innerHTML=''});
@@ -249,7 +253,7 @@ select option{background:var(--panel);color:var(--ink)}
       li.firstChild.onclick=function(){open(w)};cr.appendChild(li);
     });
     ugc.forEach(function(w){
-      var b=d.createElement('button');b.style.backgroundImage='url("'+poster(w)+'")';
+      var b=d.createElement('button'),pp=poster(w);if(pp)b.style.backgroundImage='url("'+pp+'")';else b.className='np';
       b.innerHTML='<span>'+esc(w.title)+'</span>';b.onclick=function(){open(w)};vt.appendChild(b);
     });
     d.getElementById('work').hidden=false;d.getElementById('nav-work').hidden=false;
