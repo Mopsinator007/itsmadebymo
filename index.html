@@ -78,6 +78,35 @@ select option{background:var(--panel);color:var(--ink)}
 .fb.on{display:block}
 .fb button{margin-top:10px;background:none;border:1px solid var(--accent);color:var(--ink);padding:8px 16px;font:500 14px var(--disp);cursor:pointer}
 
+
+/* work: films are always cropped 2.39:1, ugc stays vertical */
+#work[hidden],#reel[hidden],.nl a[hidden]{display:none}
+.scope{position:relative;display:block;width:100%;aspect-ratio:2.39/1;background:#000 center/cover no-repeat;border:0;padding:0;cursor:pointer;overflow:hidden}
+.scope::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.6))}
+.play{position:absolute;left:24px;bottom:24px;z-index:1;display:flex;align-items:center;gap:12px;font:600 15px var(--disp);color:#fff}
+.play i{width:48px;height:48px;border-radius:50%;background:var(--accent);display:grid;place-items:center;transition:transform .15s var(--ease)}
+.play i::before{content:"";margin-left:3px;border-left:14px solid var(--on-accent);border-top:9px solid transparent;border-bottom:9px solid transparent}
+.scope:hover .play i,.scope:focus-visible .play i{transform:scale(1.08)}
+.reel-label{margin:12px 0 0;font-size:14px}
+.credits{list-style:none;margin:56px 0 0;padding:0;border-top:1px solid var(--line2)}
+.credits li{border-bottom:1px solid var(--line2)}
+.credits button{display:grid;grid-template-columns:200px 1fr auto;gap:24px;align-items:center;width:100%;padding:16px 0;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.credits .scope{aspect-ratio:2.39/1;pointer-events:none}
+.credits .scope::after{display:none}
+.credits h3{margin:0 0 4px;font-size:clamp(20px,2.2vw,28px);font-weight:600;letter-spacing:-.01em;transition:color .15s var(--ease)}
+.credits button:hover h3,.credits button:focus-visible h3{color:var(--accent)}
+.credits small{display:block;color:var(--muted);font-size:15px}
+.credits .yr{color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
+.vertical{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;margin-top:56px}
+.vertical button{position:relative;aspect-ratio:9/16;background:#000 center/cover no-repeat;border:1px solid var(--line2);color:#fff;text-align:left;padding:16px;display:flex;align-items:flex-end;font:600 15px var(--disp);cursor:pointer;transition:border-color .15s var(--ease)}
+.vertical button:hover,.vertical button:focus-visible{border-color:var(--accent)}
+.vertical button span{position:relative;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+#player{width:min(1100px,100% - 24px);padding:0;background:#000;border:1px solid var(--line2)}
+#player.v{width:min(420px,100% - 24px)}
+#player .x{z-index:2;color:#fff;text-shadow:0 1px 6px #000}
+#player iframe,#player video{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+#player.v iframe,#player.v video{aspect-ratio:9/16;max-height:calc(100vh - 24px)}
+@media(max-width:640px){.credits button{grid-template-columns:1fr auto}.credits .scope{grid-column:1/-1}}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .hero .wrap>*{animation:rise .5s var(--ease) both}
 .hero .wrap>*:nth-child(2){animation-delay:60ms}.hero .wrap>*:nth-child(3){animation-delay:120ms}
@@ -87,7 +116,7 @@ select option{background:var(--panel);color:var(--ink)}
 </head>
 <body>
 <nav><div class="wrap"><a class="logo" href="#top">itsmadebymo</a>
-  <div class="nl"><a href="#about">About</a><button data-open>Work with me</button></div></div></nav>
+  <div class="nl"><a href="#work" id="nav-work" hidden>Work</a><a href="#about">About</a><button data-open>Work with me</button></div></div></nav>
 
 <header class="hero" id="top">
   <div class="wrap">
@@ -100,6 +129,13 @@ select option{background:var(--panel);color:var(--ink)}
         </div></div>
   </div>
 </header>
+
+<section id="work" hidden><div class="wrap">
+  <h2>Work</h2>
+  <button class="scope" id="reel" hidden><span class="play"><i></i><span id="reel-title">Showreel</span></span></button>
+  <ol class="credits" id="credits"></ol>
+  <div class="vertical" id="vertical"></div>
+</div></section>
 
 <section id="about"><div class="wrap">
   <h2>About</h2>
@@ -119,6 +155,8 @@ select option{background:var(--panel);color:var(--ink)}
     <span class="links"><a href="https://www.tiktok.com/@itsmadebymo" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/itsmadebymo" target="_blank" rel="noopener">Instagram</a><a href="mailto:contact@itsmadebymo.com">contact@itsmadebymo.com</a></span>
   </div>
 </footer>
+
+<dialog id="player"><button class="x" aria-label="Close" id="px">×</button><div id="pbox"></div></dialog>
 
 <dialog id="dlg">
   <button class="x" id="cx" aria-label="Close">×</button>
@@ -174,6 +212,48 @@ select option{background:var(--panel);color:var(--ink)}
       });
   });
 
+
+  /* ---- portfolio ----
+     Add your work here. One entry per project:
+       kind: 'film' (16:9, shown cropped 2.39:1) or 'ugc' (vertical 9:16)
+       yt: YouTube video id   OR   mp4: direct video url
+       poster: image url (optional for YouTube, it uses the YouTube thumbnail)
+       reel: true on one film to make it the big showreel under the headline
+     Empty list = the Work section stays hidden. */
+  var WORK=[
+    // {kind:'film',title:'Project name',client:'Client',role:'Shot, edited, graded',year:2026,yt:'VIDEO_ID',reel:true},
+    // {kind:'ugc',title:'Product name',mp4:'videos/product.mp4',poster:'videos/product.jpg'}
+  ];
+  (function(){
+    if(!WORK.length)return;
+    var pl=d.getElementById('player'),box=d.getElementById('pbox');
+    function poster(w){return w.poster||(w.yt?'https://i.ytimg.com/vi/'+w.yt+'/maxresdefault.jpg':'')}
+    function open(w){
+      pl.className=w.kind==='ugc'?'v':'';
+      box.innerHTML=w.yt?'<iframe src="https://www.youtube-nocookie.com/embed/'+w.yt+'?autoplay=1&rel=0" allow="autoplay;fullscreen" allowfullscreen title=""></iframe>':'<video controls autoplay playsinline src="'+w.mp4+'"></video>';
+      pl.showModal();
+    }
+    pl.addEventListener('close',function(){box.innerHTML=''});
+    pl.addEventListener('click',function(e){if(e.target===pl)pl.close()});
+    d.getElementById('px').onclick=function(){pl.close()};
+    function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+    var films=WORK.filter(function(w){return w.kind!=='ugc'}),ugc=WORK.filter(function(w){return w.kind==='ugc'}),
+        reel=films.filter(function(w){return w.reel})[0],list=films.filter(function(w){return w!==reel}),
+        cr=d.getElementById('credits'),vt=d.getElementById('vertical');
+    if(reel){var r=d.getElementById('reel');r.hidden=false;r.style.backgroundImage='url("'+poster(reel)+'")';
+      d.getElementById('reel-title').textContent=reel.title||'Showreel';r.onclick=function(){open(reel)}}
+    list.forEach(function(w){
+      var li=d.createElement('li');
+      li.innerHTML='<button><span class="scope"></span><span><h3>'+esc(w.title)+'</h3><small>'+esc([w.client,w.role].filter(Boolean).join(' · '))+'</small></span><span class="yr">'+esc(w.year)+'</span></button>';
+      li.querySelector('.scope').style.backgroundImage='url("'+poster(w)+'")';
+      li.firstChild.onclick=function(){open(w)};cr.appendChild(li);
+    });
+    ugc.forEach(function(w){
+      var b=d.createElement('button');b.style.backgroundImage='url("'+poster(w)+'")';
+      b.innerHTML='<span>'+esc(w.title)+'</span>';b.onclick=function(){open(w)};vt.appendChild(b);
+    });
+    d.getElementById('work').hidden=false;d.getElementById('nav-work').hidden=false;
+  })();
   d.getElementById('yr').textContent=new Date().getFullYear();
 })();
 </script>
