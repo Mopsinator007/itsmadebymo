@@ -80,6 +80,12 @@ select option{background:var(--panel);color:var(--ink)}
 
 
 /* work: films are always cropped 2.39:1, ugc stays vertical */
+.case{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,5vw,72px);align-items:center;margin:0 0 72px}
+.case video{display:block;width:100%;aspect-ratio:4/3;background:#000;border:1px solid var(--line2)}
+.case h3{margin:0 0 16px;font-size:clamp(26px,3vw,40px);font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.case p{margin:0 0 16px}
+.case small{display:block;margin-top:24px;color:var(--muted);font-size:14px}
+@media(max-width:860px){.case{grid-template-columns:1fr}}
 #work[hidden],#reel[hidden],.nl a[hidden]{display:none}
 .scope{position:relative;display:block;width:100%;aspect-ratio:2.39/1;background:#000 center/cover no-repeat;border:0;padding:0;cursor:pointer;overflow:hidden}
 .scope::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.6))}
@@ -135,6 +141,7 @@ select option{background:var(--panel);color:var(--ink)}
 
 <section id="work" hidden><div class="wrap">
   <h2>Work</h2>
+  <div id="cases"></div>
   <button class="scope" id="reel" hidden><span class="play"><i></i><span id="reel-title">Showreel</span></span></button>
   <ol class="credits" id="credits"></ol>
   <div class="vertical" id="vertical"></div>
@@ -218,12 +225,15 @@ select option{background:var(--panel);color:var(--ink)}
 
   /* ---- portfolio ----
      Add your work here. One entry per project:
-       kind: 'film' (16:9, shown cropped 2.39:1) or 'ugc' (vertical 9:16)
+       kind: 'film' (16:9, shown cropped 2.39:1), 'ugc' (vertical 9:16) or 'story' (video plus a short written case, needs mp4, title, text[], meta)
        yt: YouTube video id   OR   ig: Instagram reel id   OR   mp4: direct video url
        poster: image url (optional for YouTube, it uses the YouTube thumbnail)
        reel: true on one film to make it the big showreel under the headline
      Empty list = the Work section stays hidden. */
   var WORK=[
+    {kind:'story',title:'Written down',mp4:'videos/gym-logbook.mp4',meta:'Short film for a gym logbook build',
+     text:['Most gym videos show the lift. This one follows what comes after it: the bag on the floor, the rack, a set, and the numbers going into a logbook by hand.',
+           'It started as a showcase for a gym logbook build. I wanted it to feel like a scene from someone’s training, not an ad, so the book never gets a hero shot. It is just there at the end, in use.']},
     {kind:'ugc',title:'Reel',ig:'DdDCrLjIv6c'},
     // {kind:'film',title:'Project name',client:'Client',role:'Shot, edited, graded',year:2026,yt:'VIDEO_ID',reel:true},
     // {kind:'ugc',title:'Product name',mp4:'videos/product.mp4',poster:'videos/product.jpg'}
@@ -241,9 +251,14 @@ select option{background:var(--panel);color:var(--ink)}
     pl.addEventListener('click',function(e){if(e.target===pl)pl.close()});
     d.getElementById('px').onclick=function(){pl.close()};
     function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-    var films=WORK.filter(function(w){return w.kind!=='ugc'}),ugc=WORK.filter(function(w){return w.kind==='ugc'}),
+    var films=WORK.filter(function(w){return w.kind==='film'}),ugc=WORK.filter(function(w){return w.kind==='ugc'}),
         reel=films.filter(function(w){return w.reel})[0],list=films.filter(function(w){return w!==reel}),
         cr=d.getElementById('credits'),vt=d.getElementById('vertical');
+    WORK.filter(function(w){return w.kind==='story'}).forEach(function(w){
+      var c=d.createElement('article');c.className='case';
+      c.innerHTML='<video controls playsinline preload="metadata" src="'+esc(w.mp4)+'#t=0.5"></video><div><h3>'+esc(w.title)+'</h3>'+w.text.map(function(t){return'<p>'+esc(t)+'</p>'}).join('')+'<small>'+esc(w.meta)+'</small></div>';
+      d.getElementById('cases').appendChild(c);
+    });
     if(reel){var r=d.getElementById('reel');r.hidden=false;r.style.backgroundImage='url("'+poster(reel)+'")';
       d.getElementById('reel-title').textContent=reel.title||'Showreel';r.onclick=function(){open(reel)}}
     list.forEach(function(w){
